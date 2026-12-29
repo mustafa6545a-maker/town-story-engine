@@ -1,0 +1,4 @@
+# private keys and local junk: never commit
+.env
+__pycache__/
+.venv/

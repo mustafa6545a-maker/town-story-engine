@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Market Dashboard</h1>
+    <form id="search" autocomplete="off">
+      <input id="search-input" placeholder="Search ticker or company" aria-label="Search stocks" maxlength="40">
+      <ul id="results" hidden></ul>
+    </form>
+    <span id="market-status" class="pill">Checking market…</span>
+  </header>
+
+  <div id="error" class="error" role="alert" hidden></div>
+  <section id="overview" class="overview" aria-label="Market overview"></section>
+
+  <main>
+    <section class="panel">
+      <div class="stock-head">
+        <div>
+          <h2 id="symbol">—</h2>
+          <p id="name" class="muted"></p>
+        </div>
+        <div class="price-block">
+          <strong id="price">—</strong>
+          <span id="change"></span>
+          <small id="price-time" class="muted"></small>
+        </div>
+        <button id="follow" type="button">☆ Add to watchlist</button>
+      </div>
+      <div class="toolbar">
+        <div id="ranges" role="group" aria-label="Chart range"></div>
+        <div role="group" aria-label="Chart style">
+          <button type="button" data-style="area" class="active">Line</button>
+          <button type="button" data-style="candles">Candles</button>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <div id="chart"></div>
+        <p id="chart-message" class="muted" hidden></p>
+      </div>
+      <h3>Statistics</h3>
+      <dl id="stats"></dl>
+    </section>
+
+    <aside class="panel">
+      <h3>Watchlist</h3>
+      <ul id="watchlist"></ul>
+      <p id="watch-empty" class="muted" hidden>Search for a stock and add it here.</p>
+    </aside>
+  </main>
+
+  <footer class="muted">
+    Latest prices come from the IEX exchange only. Charts, volume and statistics use full-market data delayed
+    at least 15 minutes. Times on short charts are New York time. For information only, not financial advice.
+    Data: Alpaca. <span id="updated"></span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='vendor/lightweight-charts.standalone.production.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
